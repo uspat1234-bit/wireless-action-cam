@@ -1,0 +1,15 @@
+[Unit]
+Description=Wireless Action Cam IMU Web Viewer
+After=network-online.target mediamtx.service
+Wants=network-online.target
+
+[Service]
+User=user
+WorkingDirectory=/home/user
+EnvironmentFile=-/etc/wireless-action-cam.env
+ExecStart=/bin/sh -c 'exec /usr/bin/python3 /home/user/imu_web.py ${IMU_HOST:+--host $IMU_HOST}'
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

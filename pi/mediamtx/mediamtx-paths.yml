@@ -1,0 +1,15 @@
+# mediamtx.yml の末尾にある paths: をこの内容に置き換える
+# （上のほうの writeQueueSize は 4096 に変更）
+paths:
+  cam:
+    source: rpiCamera
+    rpiCameraWidth: 1280
+    rpiCameraHeight: 720
+    rpiCameraFPS: 30
+    rpiCameraMode: 2304:1296:10:P
+    rpiCameraAfMode: manual
+    rpiCameraLensPosition: 0
+    rpiCameraBitrate: 5000000
+    rpiCameraH264Profile: high
+    rpiCameraH264Level: '4.1'
+    rpiCameraIDRPeriod: 60

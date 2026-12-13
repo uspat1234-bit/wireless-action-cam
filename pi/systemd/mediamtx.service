@@ -1,0 +1,14 @@
+[Unit]
+Description=MediaMTX
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=user
+WorkingDirectory=/home/user
+ExecStart=/home/user/mediamtx /home/user/mediamtx.yml
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

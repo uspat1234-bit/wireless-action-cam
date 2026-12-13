@@ -1,0 +1,23 @@
+#!/bin/sh
+# NetworkManager ディスパッチャー：wlan0 接続時に URL を ntfy へ通知
+# 設置先: /etc/NetworkManager/dispatcher.d/90-notify-ip （root 所有, 755）
+# トピックは /etc/wireless-action-cam.env の NTFY_TOPIC から読む
+[ "$1" = "wlan0" ] || exit 0
+[ "$2" = "up" ] || exit 0
+[ -r /etc/wireless-action-cam.env ] && . /etc/wireless-action-cam.env
+[ -n "$NTFY_TOPIC" ] || exit 0
+(
+  for i in $(seq 1 10); do
+    IP=$(ip -4 -o addr show wlan0 | awk '{print $4}' | cut -d/ -f1)
+    SSID=$(nmcli -t -f active,ssid dev wifi | awk -F: '$1=="yes"{print $2}')
+    if [ -n "$IP" ] && curl -s -m 5 \
+        -H "Title: カメラ起動 ($SSID)" \
+        -H "Click: http://$IP:8080" \
+        -H "Tags: camera" \
+        -d "http://$IP:8080 をタップで表示" \
+        "https://ntfy.sh/$NTFY_TOPIC" > /dev/null; then
+      exit 0
+    fi
+    sleep 3
+  done
+) &
